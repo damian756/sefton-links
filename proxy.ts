@@ -1,7 +1,21 @@
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { neon } from '@neondatabase/serverless';
-import type { NextRequest } from 'next/server';
+import { attachDatabasePool } from '@vercel/functions';
+import type { NextFetchEvent, NextRequest } from 'next/server';
+import { Pool } from 'pg';
+import { driverFor } from './lib/db/driver';
+
+// Our own database server (db.institrace.co.uk, the move off Neon, Dec 2026): one small pg pool for this proxy, which
+// runs on Node, so it reaches PgBouncer over TCP. A Neon address keeps Neon's HTTP insert below, unchanged.
+let serverPool: Pool | undefined;
+function pageViewPool(connectionString: string): Pool {
+  if (!serverPool) {
+    serverPool = new Pool({ connectionString, application_name: 'sefton-links-proxy', max: 2, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 10_000 });
+    if (process.env.VERCEL) attachDatabasePool(serverPool);
+  }
+  return serverPool;
+}
 
 const BOT_RE = /bot|crawl|spider|slurp|googlebot|bingbot|yandex|facebookexternalhit|twitterbot|linkedinbot/i;
 
@@ -14,7 +28,7 @@ function getDevice(ua: string): string {
 
 const intlMiddleware = createMiddleware(routing);
 
-export default function proxy(request: NextRequest) {
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
   const ua = request.headers.get("user-agent") ?? "";
 
@@ -43,7 +57,16 @@ export default function proxy(request: NextRequest) {
       try { referrerDomain = new URL(request.headers.get("referer") ?? "").hostname.replace(/^www\./, ""); } catch {}
       const device = getDevice(ua);
       const id = crypto.randomUUID();
-      neon(dbUrl)`
+      if (driverFor(dbUrl) === "pg") {
+        event.waitUntil(
+          pageViewPool(dbUrl)
+            .query(
+              'INSERT INTO "PageView" (id, path, referrer, device, "createdAt") VALUES ($1, $2, $3, $4, NOW())',
+              [id, pathname.slice(0, 500), referrerDomain, device],
+            )
+            .then(() => undefined, () => undefined),
+        );
+      } else neon(dbUrl)`
         INSERT INTO "PageView" (id, path, referrer, device, "createdAt")
         VALUES (${id}, ${pathname.slice(0, 500)}, ${referrerDomain}, ${device}, NOW())
       `.catch(() => {});
