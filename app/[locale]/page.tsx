@@ -553,6 +553,12 @@ export default async function HomePage({
                         />
                       </div>
                     )}
+                    {!post.image && (
+                      // A post with no photo of its own: the plain head a course page draws without an image.
+                      <div className="relative h-40 overflow-hidden bg-[#0D1B2A]" aria-hidden="true">
+                        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 30% 70%, #1A4A30 0%, transparent 60%), radial-gradient(circle at 70% 20%, #B8912A 0%, transparent 50%)' }} />
+                      </div>
+                    )}
                     <div className="p-5">
                       <p className="text-[#B8912A] text-[10px] font-bold uppercase tracking-widest mb-2">{post.sponsor ? 'Sponsored · ' : ''}{getCategoryBySlug(post.categorySlug)?.label ?? post.categorySlug.replace(/-/g, ' ')}</p>
                       <h3 className="font-display font-bold text-[#0D1B2A] text-sm leading-snug group-hover:text-[#1A4A30] transition-colors mb-2">

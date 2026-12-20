@@ -271,7 +271,8 @@ The club has hosted the Amateur Championship, the Curtis Cup and the PGA Seniors
     distanceFromBirkdale: '5',
     openChampionship: false,
     featured: true,
-    image: '/images/courses/formby.jpg',
+    // No picture (20 Dec 2026): /images/courses/formby.jpg shows Formby Hall's resort, not this club, and the repo has no
+    // photo of Formby Golf Club. The course page draws its plain head, as for a course with no image.
   },
   {
     slug: 'west-lancashire',

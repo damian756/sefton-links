@@ -105,6 +105,12 @@ export default function BlogSearch({ posts, categories, postCountByCategory }: P
                     />
                   </div>
                 )}
+                {!post.image && (
+                  // A post with no photo of its own: the plain head a course page draws without an image, so the grid stays even.
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[#0D1B2A]" aria-hidden="true">
+                    <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 30% 70%, #1A4A30 0%, transparent 60%), radial-gradient(circle at 70% 20%, #B8912A 0%, transparent 50%)' }} />
+                  </div>
+                )}
                 <div className="p-7 flex flex-col flex-1">
                   <div className="flex items-center gap-2 mb-3">
                     {post.sponsor && (

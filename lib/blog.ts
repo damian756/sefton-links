@@ -750,7 +750,8 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: 'formby-golf-club-review',
     title: 'Formby Golf Club: Dunes, Pine Trees and How Visitors Book',
-    image: '/images/courses/formby.jpg',
+    // No lead picture (20 Dec 2026): /images/courses/formby.jpg shows Formby Hall's resort, not this club, and the repo has
+    // no photo of Formby Golf Club. The post page and cards draw no picture, and shares fall back to og-default.jpg.
     excerpt: 'Formby Golf Club mixes mature sand dunes with pine trees and heath. The course, its championships and how visitors book.',
     categorySlug: 'course-reviews',
     date: '14 Mar 2026',
