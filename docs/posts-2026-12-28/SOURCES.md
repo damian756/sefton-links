@@ -39,3 +39,9 @@ Image: `/images/blog-links-club-selection-wind.webp`, golf clubs in a bag, names
 | https://www.southportoldlinksgolfclub.co.uk/opens | No upcoming competitions listed |
 
 Image: `/images/blog-golf-july-southport.jpg`, a ball on a tee, names no place.
+
+## Added after the independent read (28 December 2026)
+
+- https://www.merseyrail.org/journey-planning/plan-your-journey/autumn-timetable-change/ : from Saturday 7 November 2026, trains from Liverpool may arrive up to 3 minutes later at stations between Sandhills and Southport.
+- https://members.royalbirkdale.com/opens : "No competitions found".
+- Formby Golf Club's visitor page: winter rate listed for December 2026 to February 2027; Saturday and Sunday are members' competition days.
